@@ -1,4 +1,4 @@
-"""Plot helpers for examples and paper-facing diagnostics."""
+"""Plot helpers for examples and diagnostics."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 # ACML Reproducibility Notes
 
-This project supports the ACML paper with a compact implementation and clean
+This project supports the ACML paper with a reusable implementation and a clear
 experiment surface.
 
 ## What Is Included
@@ -16,12 +16,13 @@ experiment surface.
 - `paper_artifacts/`: selected tables, figures, and CSV summaries from the
   ACML paper.
 
-## What Is Not Included
+## Repository Scope
 
-The broader research workspace used experiment tracking, cluster-specific job
-scripts, and many exploratory variants. Those are intentionally excluded from
-this public project. The public implementation focuses on the methods and
-benchmark support needed to understand and rerun the paper-facing experiments.
+The repository is organized around the production API and reproducibility path:
+descriptor computation, `LGKMeans`, `LGGMM`, synthetic benchmark generation,
+tests, examples, and selected paper artifacts. Infrastructure-specific tracking
+state and cluster job scripts are outside this package because they are not
+required to run or validate the methods.
 
 ## Protocol Summary
 

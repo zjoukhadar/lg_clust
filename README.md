@@ -1,9 +1,10 @@
 # LG-Clust
 
-This repository contains the public implementation for the ACML paper on
-local-geometry descriptors for classical clustering.
+This repository provides an installable, tested implementation of
+local-geometry descriptors for classical clustering, together with the
+reproducibility assets for the ACML paper.
 
-The code is intentionally small and paper-facing. It includes:
+It includes:
 
 - exact k-nearest-neighbor local-geometry descriptors:
   - `LogLID`, the log of the Levina-Bickel local intrinsic dimensionality estimate;
@@ -76,12 +77,13 @@ used to document the reported results. The empirical datasets in the paper are
 public or external benchmark datasets; see `docs/datasets.md` for the dataset
 inventory and sourcing notes.
 
-## Design Scope
+## Repository Scope
 
-This project is not a dump of the broader research workspace. It excludes
-tracking state, cluster-specific job scripts, exploratory variants, and
-notebooks. The goal is a clear implementation of the local-geometry channel
-studied in the paper and enough scripts to rerun the synthetic checks.
+The repository is structured as a reusable Python package with documented APIs,
+tests, examples, reproducibility scripts, and selected paper artifacts. It keeps
+the implementation focused on the methods studied in the paper: local-geometry
+descriptor construction, `LGKMeans`, `LGGMM`, and the benchmark support needed
+to validate them.
 
 ## Development Checks
 

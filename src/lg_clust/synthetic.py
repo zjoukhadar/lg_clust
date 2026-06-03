@@ -1,4 +1,4 @@
-"""Synthetic datasets used for paper-facing examples."""
+"""Synthetic benchmark datasets for local-geometry clustering."""
 
 from __future__ import annotations
 

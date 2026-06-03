@@ -1,4 +1,4 @@
-"""Geometry descriptors used by the ACML paper.
+"""Local-geometry descriptors for clustering.
 
 The paper uses two deterministic pointwise descriptors computed from exact
 Euclidean nearest-neighbor distances:
