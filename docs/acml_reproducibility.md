@@ -13,16 +13,16 @@ experiment surface.
 - `src/lg_clust/synthetic.py`: generators for `Triplet4D`, `Ladder20D`,
   `Shapes32D`, and `IsoMix64D`.
 - `experiments/run_synthetic_suite.py`: reproducible synthetic-suite runner.
-- `paper_artifacts/`: selected tables, figures, and CSV summaries from the
-  ACML paper.
+- `experiments/run_csv_dataset.py`: CSV-based runner for empirical datasets
+  after the user has downloaded or prepared the data.
 
 ## Repository Scope
 
 The repository is organized around the production API and reproducibility path:
 descriptor computation, `LGKMeans`, `LGGMM`, synthetic benchmark generation,
-tests, examples, and selected paper artifacts. Infrastructure-specific tracking
-state and cluster job scripts are outside this package because they are not
-required to run or validate the methods.
+tests, examples, and dataset-level experiment scripts. Infrastructure-specific
+tracking state and cluster job scripts are outside this package because they are
+not required to run or validate the methods.
 
 ## Protocol Summary
 
@@ -38,8 +38,10 @@ For `LGKMeans`, the default paper setting is `descriptor="joint"` and
 `lambda_geo=5.0`. For `LGGMM`, the default uses `descriptor="joint"`,
 `init="lgkm"`, and geometry-covariance trace shrinkage `target_shrinkage=0.2`.
 
-## Exact Reported Results
+## Replication Path
 
-The exact reported tables are stored under `paper_artifacts/tables`. The
-synthetic runner in this repository is intended for reproducible method checks;
-minor numerical differences can occur across dependency versions and hardware.
+Run `experiments/run_synthetic_suite.py` to regenerate the synthetic-suite
+checks. For empirical datasets, prepare a CSV with one label column and numeric
+feature columns, then run `experiments/run_csv_dataset.py`. Minor numerical
+differences can occur across dependency versions and hardware, especially for
+random restarts and mixture-model optimization.

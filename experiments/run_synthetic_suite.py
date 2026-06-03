@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Run the ACML synthetic-suite experiments.
 
-This script is intentionally lightweight. It regenerates the synthetic datasets,
-runs the core baselines and local-geometry methods, and writes CSV summaries.
-The paper tables in ``paper_artifacts`` contain the exact reported runs.
+This script regenerates the synthetic datasets, runs the core baselines and
+local-geometry methods, and writes CSV summaries.
 """
 
 from __future__ import annotations

@@ -2,7 +2,7 @@
 
 This repository provides an installable, tested implementation of
 local-geometry descriptors for classical clustering, together with the
-reproducibility assets for the ACML paper.
+experiment scripts needed to replicate the ACML results.
 
 It includes:
 
@@ -15,7 +15,7 @@ It includes:
 - `LGGMM`, a soft EM-GMM extension with a separate geometry likelihood and
   power-likelihood coupling;
 - ACML-style synthetic dataset generators;
-- scripts, tests, and paper result artifacts.
+- scripts, tests, and dataset-level experiment entry points.
 
 ## Installation
 
@@ -70,20 +70,30 @@ python experiments/run_synthetic_suite.py \
   --output-dir outputs/smoke
 ```
 
-## Paper Artifacts
+## Run on Empirical CSV Data
 
-`paper_artifacts/` contains the ACML tables, selected figures, and summary CSVs
-used to document the reported results. The empirical datasets in the paper are
-public or external benchmark datasets; see `docs/datasets.md` for the dataset
-inventory and sourcing notes.
+For empirical datasets, download or prepare the dataset as a CSV with one label
+column and numeric feature columns. Labels are used only for final ARI
+evaluation.
+
+```bash
+python experiments/run_csv_dataset.py \
+  --csv path/to/dataset.csv \
+  --label-column label \
+  --clusters 2 \
+  --output-dir outputs/my_dataset
+```
+
+If `--feature-columns` is omitted, all numeric columns except the label column
+are used. See `docs/datasets.md` for the dataset inventory and sourcing notes.
 
 ## Repository Scope
 
 The repository is structured as a reusable Python package with documented APIs,
-tests, examples, reproducibility scripts, and selected paper artifacts. It keeps
-the implementation focused on the methods studied in the paper: local-geometry
-descriptor construction, `LGKMeans`, `LGGMM`, and the benchmark support needed
-to validate them.
+tests, examples, and reproducibility scripts. It keeps the implementation
+focused on the methods studied in the paper: local-geometry descriptor
+construction, `LGKMeans`, `LGGMM`, and the benchmark support needed to validate
+them.
 
 ## Development Checks
 
